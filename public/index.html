@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Facebook Ads Report</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>Facebook Ads Report Generator</h1>
+      <p>ดึงข้อมูลโฆษณา Facebook เพื่อสรุปผล 3 หน้า และ Export เป็น PDF ส่งลูกค้า</p>
+    </header>
+
+    <section class="controls card">
+      <label>Facebook Access Token
+        <input id="accessToken" type="password" placeholder="ใส่ User Access Token (ถ้าเว้นว่างจะใช้ Demo Data)" />
+      </label>
+      <label>Page ที่ถือครอง
+        <select id="pageSelect"></select>
+      </label>
+      <label>Ad Account ID
+        <input id="adAccountId" type="text" placeholder="เช่น 1234567890 (ไม่ต้องใส่ act_)" />
+      </label>
+      <label>ตั้งแต่วันที่
+        <input id="sinceDate" type="date" />
+      </label>
+      <label>ถึงวันที่
+        <input id="untilDate" type="date" />
+      </label>
+      <div class="control-buttons">
+        <button id="loadPagesBtn">โหลดเพจที่ถือครอง</button>
+        <button id="generateBtn">สร้าง Report</button>
+        <button id="pdfBtn">Export PDF</button>
+      </div>
+      <p id="statusText" class="status"></p>
+    </section>
+
+    <main id="reportRoot">
+      <article class="report-page card" id="pageOverview">
+        <h2>หน้า 1: ภาพรวม</h2>
+        <p id="overviewText" class="overview-text">กรุณากดสร้างรายงานเพื่อแสดงบทสรุปภาพรวม</p>
+        <div class="kpis" id="kpiCards"></div>
+      </article>
+
+      <article class="report-page card" id="pageCampaigns">
+        <h2>หน้า 2: วิเคราะห์แคมเปญ (Heatmap)</h2>
+        <p id="campaignHighlights"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Spend</th>
+              <th>Purchases</th>
+              <th>Messages</th>
+              <th>Clicks</th>
+              <th>ROAS</th>
+            </tr>
+          </thead>
+          <tbody id="campaignTableBody"></tbody>
+        </table>
+      </article>
+
+      <article class="report-page card" id="pageAds">
+        <h2>หน้า 3: วิเคราะห์โฆษณา</h2>
+        <p id="bestAdHighlight"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th>Ad Name</th>
+              <th>Status</th>
+              <th>Spend</th>
+              <th>Purchases</th>
+              <th>CTR</th>
+              <th>CPC</th>
+            </tr>
+          </thead>
+          <tbody id="adsTableBody"></tbody>
+        </table>
+      </article>
+    </main>
+  </body>
+</html>
